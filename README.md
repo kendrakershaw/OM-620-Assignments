@@ -18,7 +18,12 @@ transaction[Transaction_ValuesMissing] = transaction[Transaction_ValuesMissing].
 - Identified we are working with 368 SKU's, 19 different manufacturing sites, 54 known divisions, and item BB9C0690 has the greatest demand.
 
 ## Step 2
-These calculations give an estimate for safety stock for each of the make-to-stock items. With this the company can better plan for demand variability. By comparing the safety stock quantities across three different service levels, we can give the company a better understanding of how much extra inventory they should plan to have depending on the importance of the item. A higher service level requires more safety stock which reduces the risk of stock outs but raises a concern of too much inventory. 
+These calculations give an estimate for safety stock for each of the make-to-stock items. With this, the company can better plan for demand variability. By comparing the safety stock quantities across three different service levels, we can give the company a better understanding of how much extra inventory they should plan to have, depending on the importance of the item. A higher service level requires more safety stock which reduces the risk of stockouts but raises a concern of too much inventory. 
+
+We filtered for make-to-stock items and finished goods, then grouped the data by SKU. For each we calculated the standard deviation of order quantity and average lead time and used that in the safety stock equation.  
+
+This is the safety stock equation that was used:\
+  **Safety Stock = Service Level Coefficients x Standard Deviation of Order Quantity x Square Root of Average Lead Time**
 
 **Important Findings:**
 - Calculated the service level coefficients for 75%, 90% and 95% with a standard normal distribution.\
@@ -34,8 +39,11 @@ mts_z95 = stats.norm.ppf(.95)`
 )`
    ![](https://github.com/kendrakershaw/OM-620-Assignments/blob/main/images/Screenshot%202026-11-23%20160510.png)
 - Identified which SKU's have highest and lowest safety stock, as well as the average.
+- At a 95% service level:
+   - SKU `F39BBC11` has the highest safety stock estimation at about 370 units.
+   - SKU `2462CBBC` has the lowst at about 31 units
+   - The average estimated  safety stock across all SKU's was 124.2 units. 
 
-This is the safety stock equation that was used:\
-  **Safety Stock = Service Level Coefficients x Standard Deviation of Order Quantity x Square Root of Average Lead Time**
+
 
 This project is in progress and will be updated with final analysis. 
