@@ -38,4 +38,4 @@ mts_z95 = stats.norm.ppf(.95)`
 This is the safety stock equation that was used:\
   **Safety Stock = Service Level Coefficients x Standard Deviation of Order Quantity x Square Root of Average Lead Time**
 
-
+This project is in progress and will be updated with final analysis. 
